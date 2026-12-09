@@ -45,6 +45,29 @@ I build cool engineering tools in my spare time for **vehicle dynamics, control 
 
 ---
 
+### 🔊 DroneAlpha: acoustic drone detection
+
+**Hears drones before it sees them.** DroneAlpha classifies 1-second audio windows as drone / no-drone from their acoustic signature: motor tones, harmonics and timbre. It covers the full loop from dataset to deployment: a training and analysis workbench, a real-time microphone detector that also runs headless on a Raspberry Pi, and ONNX export.
+
+| Area | Methods |
+|---|---|
+| Features | 62/142-dim vector per window: MFCC mean/std (+ Δ/ΔΔ), spectral centroid, roll-off, ZCR, 7-band spectral contrast, flatness; optional Butterworth band-pass and STFT Wiener denoising |
+| Models | Random Forest, RBF-SVM, HistGradientBoosting, MLP, Extra Trees; grid / randomized search on ROC-AUC |
+| Evaluation | Recording-level holdout (stratified group k-fold) so clips from one recording never leak across train/test; Monte Carlo robustness, learning curves, dataset-quality report, model comparison |
+| Deployment | Live mic with multi-window voting and adjustable threshold; Windows GUI or Raspberry Pi CLI; sklearn → ONNX export |
+| Operations | SQLite model registry with metrics and hyper-parameters; SHA-256 trusted-model workflow with admin/user roles |
+
+**How it's engineered**
+- **One feature definition:** training and real-time detection share a single feature module, with a parity test proving that both produce the identical vector.
+- **Honest metrics:** whole recordings are held out with the class balance preserved, and the log warns loudly whenever it has to fall back to a random split.
+- **Tested:** 78 automated tests, covering feature layout, leakage-safe splitting, caching, every trainer, the CLI end to end, and the registry.
+
+**Stack:** Python (numpy, scipy, librosa, scikit-learn, Tkinter, sounddevice), ONNX.
+
+*The source code is private; a demo and the code are available on request.*
+
+---
+
 <!-- Optional: add more projects here as they come, e.g.
 ### 🔧 Next project
 One-line pitch, one screenshot, three bullets.
