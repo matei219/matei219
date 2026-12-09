@@ -1,4 +1,4 @@
-## Hi there 👋 <!-- optionally: Hi, I'm <your name> -->
+## Salut, Matei here, 👋 <!-- optionally: Hi, I'm <your name> -->
 
 <!-- One or two lines about you: your role or field (e.g. control / mechatronics / aerospace engineer), what you're looking for, and how to reach you (LinkedIn link). -->
 
