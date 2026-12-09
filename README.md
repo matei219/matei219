@@ -2,7 +2,7 @@
 
 <!-- One or two lines about you: your role or field (e.g. control / mechatronics / aerospace engineer), what you're looking for, and how to reach you (LinkedIn link). -->
 
-I build engineering tools in my spare time for **vehicle dynamics, control and system identification**: physics models, controller design and the verification that the numbers are right.
+I build cool engineering tools in my spare time for **vehicle dynamics, control and system identification**: physics models, controller design and the verification that the numbers are right.
 
 ---
 
